@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbf7f2" />
+  <title>Happy Birthday, Anaya — A Keepsake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-locked">
+  <!-- Ambient Stardust, Rose Petals, Fireworks & Confetti Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Grand Wax-Sealed Invitation Opening Curtain -->
+  <div id="invitation-curtain" class="invitation-curtain" role="dialog" aria-modal="true" aria-labelledby="curtain-title">
+    <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+    <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+
+    <div class="curtain-card">
+      <div class="curtain-border" aria-hidden="true"></div>
+
+      <p class="eyebrow curtain-eyebrow">A Private Birthday Keepsake</p>
+      <h1 id="curtain-title" class="curtain-title">
+        Prepared especially for
+        <span class="curtain-name">Anaya</span>
+      </h1>
+      <p class="curtain-hint">Tap the wax seal below to break open your birthday card</p>
+
+      <button
+        id="open-invitation-btn"
+        class="seal-trigger"
+        type="button"
+        aria-label="Tap the wax seal to open Anaya's birthday keepsake"
+      >
+        <span class="seal-ring" aria-hidden="true"></span>
+        <span class="seal-disc" aria-hidden="true">
+          <span class="seal-monogram">A</span>
+        </span>
+        <span class="seal-cta">Open Keepsake</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Utility Bar -->
+  <header class="topbar">
+    <span class="topbar-mark">A &bull; Birthday Keepsake</span>
+
+    <div class="topbar-actions">
+      <button
+        id="open-personalize-btn"
+        class="topbar-pill"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="personalize-drawer"
+        title="Customize sender name and message"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+        <span>Personalize</span>
+      </button>
+
+      <button
+        id="sound-toggle"
+        class="topbar-pill sound-toggle"
+        type="button"
+        aria-pressed="true"
+        title="Toggle birthday melody and chimes"
+      >
+        <svg class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <span id="sound-label">Chime On</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero Keepsake Cover -->
+    <section class="hero reveal is-visible" aria-labelledby="hero-title">
+      <div class="keepsake-frame">
+        <!-- Filigree Corner Flourishes -->
+        <svg class="filigree filigree-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 58V14C4 8.477 8.477 4 14 4H58" stroke="currentColor" stroke-width="1.2" />
+          <path d="M12 42C12 24 24 12 42 12" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+        </svg>
+        <svg class="filigree filigree-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 58V14C4 8.477 8.477 4 14 4H58" stroke="currentColor" stroke-width="1.2" />
+          <path d="M12 42C12 24 24 12 42 12" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+        </svg>
+        <svg class="filigree filigree-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 58V14C4 8.477 8.477 4 14 4H58" stroke="currentColor" stroke-width="1.2" />
+          <path d="M12 42C12 24 24 12 42 12" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+        </svg>
+        <svg class="filigree filigree-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 58V14C4 8.477 8.477 4 14 4H58" stroke="currentColor" stroke-width="1.2" />
+          <path d="M12 42C12 24 24 12 42 12" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+        </svg>
+
+        <p id="hero-eyebrow" class="eyebrow">For the one who holds my heart</p>
+
+        <h1 id="hero-title" class="hero-title">
+          Happy Birthday,
+          <span class="hero-name">Anaya</span>
+        </h1>
+
+        <div class="divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-star" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1.5L14.2 9.8L22.5 12L14.2 14.2L12 22.5L9.8 14.2L1.5 12L9.8 9.8L12 1.5Z" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <p id="hero-subtitle" class="hero-subtitle">
+          Every year with you feels softer, brighter, and fuller than the last.
+          Here is a quiet little corner of the world made just to celebrate you today.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#cake-ritual" class="btn btn-primary">
+            <span>Make a Birthday Wish</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M10 4v12M5 11l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#love-letter" class="btn btn-ghost">Read Your Letter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake Ritual -->
+    <section id="cake-ritual" class="cake-section reveal" aria-labelledby="cake-heading">
+      <div class="section-header">
+        <p class="eyebrow">The Birthday Ritual</p>
+        <h2 id="cake-heading" class="section-title">Close your eyes &amp; make a wish</h2>
+        <p id="cake-instruction" class="section-subtitle" aria-live="polite">
+          Tap each glowing candle flame, or blow them all out together for a surprise.
+        </p>
+      </div>
+
+      <div class="cake-card" data-state="lit">
+        <div class="cake-aura" aria-hidden="true"></div>
+        <div class="cake-starlight" aria-hidden="true"></div>
+
+        <div class="cake-stage">
+          <!-- Artisanal Two-Tier Cake SVG -->
+          <svg
+            class="cake-svg"
+            viewBox="0 0 360 300"
+            role="img"
+            aria-label="An illustrated two-tier ivory and blush-rose birthday cake with Anaya's monogram plaque on a gold pedestal"
+          >
+            <defs>
+              <linearGradient id="standGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b88c52" />
+                <stop offset="30%" stop-color="#e3c492" />
+                <stop offset="55%" stop-color="#cfa469" />
+                <stop offset="85%" stop-color="#ebd2a6" />
+                <stop offset="100%" stop-color="#a87c43" />
+              </linearGradient>
+
+              <linearGradient id="tierBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ead2c8" />
+                <stop offset="28%" stop-color="#faf0ea" />
+                <stop offset="72%" stop-color="#f4e2da" />
+                <stop offset="100%" stop-color="#e0c3b8" />
+              </linearGradient>
+
+              <linearGradient id="tierTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f2e4dc" />
+                <stop offset="32%" stop-color="#fffaf5" />
+                <stop offset="75%" stop-color="#fbf1ea" />
+                <stop offset="100%" stop-color="#ead7cd" />
+              </linearGradient>
+
+              <linearGradient id="icingCream" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f7ebe4" />
+              </linearGradient>
+
+              <radialGradient id="plateShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(85, 58, 44, 0.22)" />
+                <stop offset="70%" stop-color="rgba(85, 58, 44, 0.08)" />
+                <stop offset="100%" stop-color="rgba(85, 58, 44, 0)" />
+              </radialGradient>
+            </defs>
+
+            <!-- Ground shadow -->
+            <ellipse cx="180" cy="285" rx="96" ry="11" fill="url(#plateShadow)" />
+
+            <!-- Gold Cake Pedestal -->
+            <ellipse cx="180" cy="280" rx="58" ry="8" fill="url(#standGold)" />
+            <path d="M167 254 C169 266, 160 274, 150 278 L210 278 C200 274, 191 266, 193 254 Z" fill="url(#standGold)" />
+            <ellipse cx="180" cy="251" rx="134" ry="17" fill="#c79a5e" />
+            <ellipse cx="180" cy="247" rx="134" ry="16" fill="url(#standGold)" />
+            <ellipse cx="180" cy="246" rx="122" ry="12" fill="#fbf5ee" stroke="#dec296" stroke-width="1" />
+
+            <!-- Bottom Tier Shadow -->
+            <ellipse cx="180" cy="243" rx="106" ry="12" fill="rgba(122, 86, 68, 0.14)" />
+
+            <!-- Bottom Tier Body -->
+            <path
+              d="M78 176 L78 238 C78 247, 124 252, 180 252 C236 252, 282 247, 282 238 L282 176 Z"
+              fill="url(#tierBottom)"
+            />
+            <ellipse cx="180" cy="176" rx="102" ry="12" fill="#f9efe9" />
+
+            <!-- Gold Satin Ribbon -->
+            <path
+              d="M78 228 C78 237, 124 242, 180 242 C236 242, 282 237, 282 228 L282 236 C282 245, 236 250, 180 250 C124 250, 78 245, 78 236 Z"
+              fill="url(#standGold)"
+              opacity="0.9"
+            />
+
+            <!-- Delicate Swag Garland -->
+            <path
+              d="M84 188 Q108 205 132 190 Q156 207 180 191 Q204 207 228 190 Q252 205 276 188"
+              fill="none"
+              stroke="#fffaf6"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <g fill="#d5aa6e">
+              <circle cx="132" cy="190" r="2.3" />
+              <circle cx="180" cy="191" r="2.5" />
+              <circle cx="228" cy="190" r="2.3" />
+            </g>
+
+            <!-- Bespoke Oval Gold Plaque on Bottom Tier -->
+            <g transform="translate(180, 213)">
+              <ellipse cx="0" cy="0" rx="34" ry="13" fill="#fffaf4" stroke="url(#standGold)" stroke-width="1.5" />
+              <text
+                x="0"
+                y="4.5"
+                text-anchor="middle"
+                font-family="Cormorant Garamond, Georgia, serif"
+                font-style="italic"
+                font-weight="600"
+                font-size="14"
+                fill="#9e723d"
+              >Anaya</text>
+            </g>
+
+            <!-- Top Tier -->
+            <ellipse cx="180" cy="176" rx="76" ry="10" fill="rgba(130, 90, 72, 0.12)" />
+            <path
+              d="M104 118 L104 172 C104 179, 138 184, 180 184 C222 184, 256 179, 256 172 L256 118 Z"
+              fill="url(#tierTop)"
+            />
+
+            <!-- Cream Glaze Drips -->
+            <path
+              d="M104 118
+                 C104 128, 114 142, 119 142
+                 C124 142, 126 127, 133 128
+                 C140 129, 141 149, 147 149
+                 C153 149, 156 129, 164 130
+                 C172 131, 174 144, 180 144
+                 C186 144, 188 131, 196 130
+                 C204 129, 207 149, 213 149
+                 C219 149, 220 129, 227 128
+                 C234 127, 236 141, 241 141
+                 C246 141, 256 128, 256 118 Z"
+              fill="url(#icingCream)"
+              opacity="0.96"
+            />
+
+            <!-- Top Cake Surface & Candlelight Reflection -->
+            <ellipse cx="180" cy="118" rx="76" ry="11" fill="#fffdf9" stroke="#efe0d6" stroke-width="1" />
+            <ellipse class="cake-top-glow" cx="180" cy="118" rx="64" ry="8" fill="rgba(255, 208, 132, 0.24)" />
+
+            <!-- Piped Buttercream Pearls -->
+            <g fill="#fffaf5" stroke="#e8d6cb" stroke-width="0.6">
+              <circle cx="112" cy="175" r="4" />
+              <circle cx="122" cy="177" r="4" />
+              <circle cx="133" cy="179" r="4" />
+              <circle cx="144" cy="180" r="4" />
+              <circle cx="156" cy="181" r="4" />
+              <circle cx="168" cy="182" r="4" />
+              <circle cx="180" cy="182.5" r="4" />
+              <circle cx="192" cy="182" r="4" />
+              <circle cx="204" cy="181" r="4" />
+              <circle cx="216" cy="180" r="4" />
+              <circle cx="227" cy="179" r="4" />
+              <circle cx="238" cy="177" r="4" />
+              <circle cx="248" cy="175" r="4" />
+            </g>
+
+            <!-- Botanical Rosebuds, Leaves & Gold Leaf -->
+            <g>
+              <path d="M93 176 Q98 168 106 173" fill="#9fb097" opacity="0.85" />
+              <ellipse cx="101" cy="173" rx="6" ry="3.5" transform="rotate(-18 101 173)" fill="#d68f8e" />
+              <ellipse cx="107" cy="169" rx="5" ry="3" transform="rotate(14 107 169)" fill="#e4a9a7" />
+
+              <path d="M266 176 Q261 168 253 173" fill="#9fb097" opacity="0.85" />
+              <ellipse cx="255" cy="172" rx="6" ry="3.5" transform="rotate(18 255 172)" fill="#d68f8e" />
+              <ellipse cx="250" cy="168" rx="4.8" ry="2.8" transform="rotate(-15 250 168)" fill="#e4a9a7" />
+
+              <circle cx="152" cy="158" r="1.4" fill="#cfa263" />
+              <circle cx="208" cy="161" r="1.5" fill="#cfa263" />
+              <circle cx="182" cy="154" r="1.2" fill="#cfa263" />
+              <circle cx="122" cy="214" r="1.5" fill="#cfa263" />
+              <circle cx="238" cy="215" r="1.5" fill="#cfa263" />
+            </g>
+          </svg>
+
+          <!-- Interactive Candles Overlay -->
+          <div class="candles-layer" role="group" aria-label="Birthday cake candles">
+            <button
+              class="candle-btn is-lit"
+              type="button"
+              style="--x: 34.5%; --y: 38.2%;"
+              data-wish="Joy"
+              aria-pressed="true"
+              aria-label="Candle 1 for Joy, currently lit. Tap to blow out."
+            >
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true">
+                <span class="flame-halo"></span>
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="candle-btn is-lit"
+              type="button"
+              style="--x: 42.2%; --y: 39.2%;"
+              data-wish="Laughter"
+              aria-pressed="true"
+              aria-label="Candle 2 for Laughter, currently lit. Tap to blow out."
+            >
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true">
+                <span class="flame-halo"></span>
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="candle-btn is-lit"
+              type="button"
+              style="--x: 50%; --y: 39.6%;"
+              data-wish="Love"
+              aria-pressed="true"
+              aria-label="Candle 3 for Love, currently lit. Tap to blow out."
+            >
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true">
+                <span class="flame-halo"></span>
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="candle-btn is-lit"
+              type="button"
+              style="--x: 57.8%; --y: 39.2%;"
+              data-wish="Wonder"
+              aria-pressed="true"
+              aria-label="Candle 4 for Wonder, currently lit. Tap to blow out."
+            >
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true">
+                <span class="flame-halo"></span>
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="candle-btn is-lit"
+              type="button"
+              style="--x: 65.5%; --y: 38.2%;"
+              data-wish="Forever"
+              aria-pressed="true"
+              aria-label="Candle 5 for Forever, currently lit. Tap to blow out."
+            >
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true">
+                <span class="flame-halo"></span>
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Candle Status & Controls -->
+        <div class="cake-controls">
+          <div id="candle-meter" class="candle-meter" aria-live="polite">
+            <span class="meter-dot"></span>
+            <span id="candle-status">5 of 5 candles glowing</span>
+          </div>
+
+          <div class="cake-buttons">
+            <button id="blow-btn" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+              </svg>
+              <span>Blow Out the Candles</span>
+            </button>
+
+            <button id="relight-btn" class="btn btn-ghost" type="button" hidden>
+              <span>Relight &amp; Replay</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wish Reveal Banner -->
+        <div id="wish-reveal" class="wish-reveal" aria-live="polite" hidden>
+          <p class="wish-badge">Wish Sent to the Stars</p>
+          <h3 class="wish-heading">Happy Birthday, my love.</h3>
+          <p class="wish-text">
+            May every quiet hope you made just now find its way to you—and may I be lucky enough
+            to celebrate every single birthday ahead right beside you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heartfelt Romantic Keepsake Letter -->
+    <section id="love-letter" class="letter-section reveal" aria-labelledby="letter-heading">
+      <article class="letter-card">
+        <div class="wax-seal" aria-hidden="true">
+          <span>A</span>
+        </div>
+
+        <p class="eyebrow">A Note Written for You</p>
+        <h2 id="letter-heading" class="letter-salutation">Dearest Anaya,</h2>
+
+        <div id="letter-body" class="letter-body">
+          <p>
+            There are a hundred big moments worth celebrating, yet somehow the ones I treasure most
+            are the quiet, ordinary ones with you—the way your smile softens a whole room, the warmth
+            in your voice, and the effortless grace you bring into my life every single day.
+          </p>
+          <p>
+            Thank you for being my favorite person to laugh with, dream with, and simply sit beside
+            when the world slows down. Knowing you and loving you is the easiest, sweetest part of
+            my days.
+          </p>
+          <p>
+            Today is all about you. I hope this new year wraps you in gentle mornings, unforgettable
+            adventures, and all the happiness you so freely give to everyone around you.
+          </p>
+        </div>
+
+        <footer class="letter-signoff">
+          <p class="signoff-closing">With all my love,</p>
+          <p id="sender-signature" class="signoff-name">Always yours</p>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Interactive Tap-to-Flip Keepsake Promises -->
+    <section class="wishes-section reveal" aria-labelledby="wishes-heading">
+      <div class="section-header">
+        <p class="eyebrow">For the Year Ahead</p>
+        <h2 id="wishes-heading" class="section-title">Three keepsake promises</h2>
+        <p class="section-subtitle">Tap any card to reveal the secret note tucked inside.</p>
+      </div>
+
+      <div class="wishes-grid">
+        <button class="flip-card" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-face flip-front">
+              <span class="wish-numeral">01</span>
+              <h3>Gentle Mornings</h3>
+              <span class="flip-hint">Tap to open</span>
+            </span>
+            <span class="flip-face flip-back">
+              <span class="wish-numeral">I</span>
+              <p>Unhurried coffee, sunlit hours, and days that always leave plenty of room for peace and softness.</p>
+            </span>
+          </span>
+        </button>
+
+        <button class="flip-card" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-face flip-front">
+              <span class="wish-numeral">02</span>
+              <h3>Bright Adventures</h3>
+              <span class="flip-hint">Tap to open</span>
+            </span>
+            <span class="flip-face flip-back">
+              <span class="wish-numeral">II</span>
+              <p>New places to wander, spontaneous late-night talks, and memories we will smile about for years.</p>
+            </span>
+          </span>
+        </button>
+
+        <button class="flip-card" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-face flip-front">
+              <span class="wish-numeral">03</span>
+              <h3>Always Cherished</h3>
+              <span class="flip-hint">Tap to open</span>
+            </span>
+            <span class="flip-face flip-back">
+              <span class="wish-numeral">III</span>
+              <p>May you always feel how deeply you are loved—today on your birthday, and every day after.</p>
+            </span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiet Final Heartfelt Line -->
+    <section class="closing-note-section reveal" aria-labelledby="closing-note-heading">
+      <div class="closing-note-card">
+        <p id="closing-note-heading" class="eyebrow">A Quiet P.S.</p>
+        <p id="closing-note-text" class="closing-note-text">
+          Sorry Anaya, me kuch jada nahi kar paya tumhe khush karne ke liye lekin jitna kar sakta tha mene kiya sorry 😔
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-note">Made as a birthday keepsake for <strong>Anaya</strong></p>
+    <div class="footer-links">
+      <button id="sparkle-again-btn" class="footer-link" type="button">Toast with Confetti</button>
+      <span aria-hidden="true">&bull;</span>
+      <button id="replay-intro-btn" class="footer-link" type="button">Replay Wax Seal</button>
+      <span aria-hidden="true">&bull;</span>
+      <button id="footer-personalize-btn" class="footer-link" type="button">Personalize</button>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Personalize Studio Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside
+    id="personalize-drawer"
+    class="personalize-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow drawer-eyebrow">Keepsake Studio</p>
+        <h2 id="drawer-title" class="drawer-title">Personalize for Anaya</h2>
+      </div>
+      <button id="close-drawer-btn" class="drawer-close" type="button" aria-label="Close personalize studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        Customize your signature, birthday note, and closing message. Changes preview live and save on this device—or download a single file to send directly to Anaya.
+      </p>
+
+      <div class="field-group">
+        <label for="input-signature">Your Name / Signature</label>
+        <input id="input-signature" type="text" maxlength="60" placeholder="Always yours" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-eyebrow">Header Eyebrow / Milestone</label>
+        <input id="input-eyebrow" type="text" maxlength="80" placeholder="For the one who holds my heart" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-subtitle">Cover Subtitle</label>
+        <textarea id="input-subtitle" rows="3" maxlength="280"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="input-letter">Love Letter (separate paragraphs with a blank line)</label>
+        <textarea id="input-letter" rows="7" maxlength="2000"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="input-closing-note">Closing Line (P.S.)</label>
+        <textarea id="input-closing-note" rows="3" maxlength="400"></textarea>
+      </div>
+
+      <div id="drawer-feedback" class="drawer-feedback" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="download-keepsake-btn" class="btn btn-primary drawer-btn-full" type="button">
+        Download Personalized Card (.html)
+      </button>
+      <div class="drawer-secondary-actions">
+        <button id="copy-link-btn" class="btn btn-ghost" type="button">Copy Share Link</button>
+        <button id="reset-defaults-btn" class="btn btn-ghost" type="button">Reset Defaults</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
